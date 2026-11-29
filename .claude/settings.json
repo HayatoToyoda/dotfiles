@@ -40,6 +40,7 @@
       "Bash(claude:*)",
       "WebFetch(domain:code.claude.com)",
       "WebFetch(domain:docs.claude.com)",
+      "WebFetch(domain:docs.anthropic.com)",
       "WebFetch(domain:developers.openai.com)",
       "WebFetch(domain:cursor.com)"
     ],
@@ -73,11 +74,13 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/block-dangerous-bash.sh"
+            "command": "$HOME/.claude/hooks/block-dangerous-bash.sh",
+            "onFailure": "block"
           },
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/check-main-push.sh"
+            "command": "$HOME/.claude/hooks/check-main-push.sh",
+            "onFailure": "block"
           }
         ]
       }
