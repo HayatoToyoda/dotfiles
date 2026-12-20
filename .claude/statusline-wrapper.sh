@@ -28,6 +28,7 @@ GRAY='\033[90m'
 FOLDER=$(basename "$(echo "$INPUT" | jq -r '.workspace.current_dir // "?"')")
 MODEL_ID=$(echo "$INPUT"   | jq -r '.model.id // "?"')
 MODEL=$(echo "$INPUT"      | jq -r '.model.display_name // "?"')
+EFFORT=$(echo "$INPUT"     | jq -r '.effort.level // "n/a"')
 COST=$(echo "$INPUT"       | jq -r '.cost.total_cost_usd // 0')
 TOTAL_MS=$(echo "$INPUT"   | jq -r '.cost.total_duration_ms // 0')
 API_MS=$(echo "$INPUT"     | jq -r '.cost.total_api_duration_ms // 0')
@@ -129,7 +130,7 @@ done
 # =============================================================================
 printf "${GRAY}devenv${RESET} ${BOLD}${WHITE}— ${FOLDER}${RESET}  "
 printf "${CYAN}${MODEL}${RESET}  "
-printf "${DIM}Reasoning Effort:?${RESET}  "
+printf "${DIM}Effort:${EFFORT}${RESET}  "
 printf "${GRAY}(\$${PRICE_IN}/\$${PRICE_OUT}M)${RESET}  "
 printf "${BOLD}\$${COST_FMT}${RESET}  "
 printf "${DIM}${ELAPSED} (${API_PCT}%%API)${RESET}"
